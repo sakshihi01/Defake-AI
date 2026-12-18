@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Defake — AI News Verification &amp; Evidence Platform</title>
+  <meta name="description" content="Defake cross-references breaking headlines, viral screenshots, and spoken claims against primary records and shows you the evidence behind every verdict.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-surface': '#F4EFE4',
+            'light-on-surface': '#1E1E1C',
+            'light-surface-card': '#FCF9F2',
+            'light-on-surface-card': '#1E1E1C',
+            'light-surface-elevated': '#EAE2D0',
+            'light-on-surface-elevated': '#1E1E1C',
+            'light-on-surface-muted': '#4A4843',
+            'light-on-surface-subtle': '#6E6A63',
+            'light-teal-accent': '#B91C1C',
+            'light-on-teal-accent': '#FFFFFF',
+            'light-teal-hover': '#991B1B',
+            'light-teal-tint': '#FDE8E8',
+            'light-on-teal-tint': '#991B1B',
+            'light-teal-text': '#991B1B',
+            'light-outline': '#D3C8B4',
+            'light-outline-subtle': '#E3DAC8',
+            'light-outline-focus': '#B91C1C',
+            'light-verified': '#15803D',
+            'light-on-verified': '#FFFFFF',
+            'light-verified-tint': '#DCFCE7',
+            'light-on-verified-tint': '#166534',
+            'light-uncertain': '#B45309',
+            'light-on-uncertain': '#FFFFFF',
+            'light-uncertain-tint': '#FEF3C7',
+            'light-on-uncertain-tint': '#92400E',
+            'light-false-claim': '#B91C1C',
+            'light-on-false-claim': '#FFFFFF',
+            'light-false-claim-tint': '#FEE2E2',
+            'light-on-false-claim-tint': '#991B1B',
+            'dark-surface': '#181816',
+            'dark-on-surface': '#F4EFE4',
+            'dark-surface-card': '#22211E',
+            'dark-on-surface-card': '#F4EFE4',
+            'dark-surface-elevated': '#2C2B27',
+            'dark-on-surface-elevated': '#F4EFE4',
+            'dark-on-surface-muted': '#C4BEB2',
+            'dark-on-surface-subtle': '#9E988C',
+            'dark-teal-accent': '#DC2626',
+            'dark-on-teal-accent': '#FFFFFF',
+            'dark-teal-hover': '#EF4444',
+            'dark-teal-tint': '#3B1515',
+            'dark-on-teal-tint': '#FCA5A5',
+            'dark-teal-text': '#F87171',
+            'dark-outline': '#3D3B36',
+            'dark-outline-subtle': '#2E2C28',
+            'dark-outline-focus': '#DC2626',
+            'dark-verified': '#22C55E',
+            'dark-on-verified': '#002109',
+            'dark-verified-tint': '#052E16',
+            'dark-on-verified-tint': '#86EFAC',
+            'dark-uncertain': '#F59E0B',
+            'dark-on-uncertain': '#2A1700',
+            'dark-uncertain-tint': '#451A03',
+            'dark-on-uncertain-tint': '#FDE68A',
+            'dark-false-claim': '#EF4444',
+            'dark-on-false-claim': '#410004',
+            'dark-false-claim-tint': '#450A0A',
+            'dark-on-false-claim-tint': '#FECACA',
+          },
+          borderRadius: {
+            'sm': '2px',
+            'DEFAULT': '4px',
+            'md': '6px',
+            'lg': '8px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'page-margin': '32px',
+          },
+          fontFamily: {
+            'display': ['"Fraunces"', 'Georgia', 'serif'],
+            'headline': ['"Fraunces"', 'Georgia', 'serif'],
+            'title': ['"Fraunces"', 'Georgia', 'serif'],
+            'body': ['"Inter"', 'system-ui', 'sans-serif'],
+            'label': ['"IBM Plex Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '600' }],
+            'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '600' }],
+            'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.015em', fontWeight: '600' }],
+            'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.01em', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+            'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+            'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.005em', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0em', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+            'label-lg': ['13px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0.02em', fontWeight: '500' }],
+            'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.03em', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '220ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased paper-grain">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="border-b border-light-outline dark:border-dark-outline bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-sm sticky top-0 z-40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-page-margin h-16 sm:h-20 flex items-center justify-between gap-4">
+        <!-- Brand Mark -->
+        <a href="#home" data-route="home" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-focus focus-visible:dark:ring-dark-outline-focus rounded shrink-0">
+          <div class="w-9 h-9 rounded bg-light-teal-tint dark:bg-dark-teal-tint border border-light-outline dark:border-dark-outline flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-light-on-teal-tint dark:text-dark-on-teal-tint" style="font-variation-settings: 'wght' 300;" aria-hidden="true">verified_user</span>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight">Defake</span>
+            <span class="font-label text-[10px] uppercase tracking-wider text-light-on-surface-subtle dark:text-dark-on-surface-subtle hidden sm:inline">Case File Desk</span>
+          </div>
+        </a>
+
+        <!-- Desktop Primary Navigation (Folder Tabs) -->
+        <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-3 xl:gap-gutter-lg self-end pb-0">
+          <a href="#home" data-route="home" data-nav-link="home" aria-current="page" class="px-3 py-1.5 rounded-t bg-light-surface-elevated dark:bg-dark-surface-elevated border border-b-0 border-light-outline dark:border-dark-outline border-t-2 border-t-light-teal-accent dark:border-t-dark-teal-accent text-light-on-surface dark:text-dark-on-surface font-label text-label-lg whitespace-nowrap">Home</a>
+          <a href="#analyzer" data-route="analyzer" data-nav-link="analyzer" class="px-2.5 py-1.5 rounded-t border border-transparent text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md whitespace-nowrap">Analyzer</a>
+          <a href="#screenshot-verify" data-route="screenshot-verify" data-nav-link="screenshot-verify" class="px-2.5 py-1.5 rounded-t border border-transparent text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md whitespace-nowrap">Screenshot Verify</a>
+          <a href="#voice-assistant" data-route="voice-assistant" data-nav-link="voice-assistant" class="px-2.5 py-1.5 rounded-t border border-transparent text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md whitespace-nowrap">Voice Assistant</a>
+          <a href="#history" data-route="history" data-nav-link="history" class="px-2.5 py-1.5 rounded-t border border-transparent text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md whitespace-nowrap">History</a>
+          <a href="#about" data-route="about" data-nav-link="about" class="px-2.5 py-1.5 rounded-t border border-transparent text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md whitespace-nowrap">About</a>
+        </nav>
+
+        <!-- Right Controls: Theme Toggle + Mobile Drawer Trigger -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="theme-toggle" type="button" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:border-light-teal-accent dark:hover:border-dark-teal-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-focus dark:focus-visible:ring-dark-outline-focus transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] hidden dark:inline-block" style="font-variation-settings: 'wght' 300;" aria-hidden="true">light_mode</span>
+            <span class="material-symbols-outlined text-[20px] inline-block dark:hidden" style="font-variation-settings: 'wght' 300;" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:border-light-teal-accent dark:hover:border-dark-teal-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-focus dark:focus-visible:ring-dark-outline-focus transition-colors">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'wght' 350;" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile & Tablet Navigation Drawer -->
+      <div id="mobile-nav-drawer" hidden class="lg:hidden border-t border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card px-4 sm:px-6 py-4">
+        <nav aria-label="Mobile navigation" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#home" data-route="home" data-mobile-nav-link="home" class="px-3 py-2.5 rounded">
+            <span>Home</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">newspaper</span>
+          </a>
+          <a href="#analyzer" data-route="analyzer" data-mobile-nav-link="analyzer" class="px-3 py-2.5 rounded">
+            <span>Analyzer &amp; Tracker</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">search_check</span>
+          </a>
+          <a href="#screenshot-verify" data-route="screenshot-verify" data-mobile-nav-link="screenshot-verify" class="px-3 py-2.5 rounded">
+            <span>Screenshot Verify</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">document_scanner</span>
+          </a>
+          <a href="#voice-assistant" data-route="voice-assistant" data-mobile-nav-link="voice-assistant" class="px-3 py-2.5 rounded">
+            <span>Voice Assistant</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">graphic_eq</span>
+          </a>
+          <a href="#history" data-route="history" data-mobile-nav-link="history" class="px-3 py-2.5 rounded">
+            <span>Case History</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">folder_open</span>
+          </a>
+          <a href="#about" data-route="about" data-mobile-nav-link="about" class="px-3 py-2.5 rounded">
+            <span>Methodology &amp; About</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Shell -->
+    <main class="flex-1">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-page-margin py-4 sm:py-gutter-lg flex flex-col gap-gutter-lg sm:gap-gutter-xl">
+
+        <!-- Broadsheet Dateline Rule -->
+        <div class="broadsheet-rule py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase tracking-wider">Vol. IV · No. 351 · International Verification Edition</span>
+          <span class="js-live-date font-label text-label-sm text-light-teal-text dark:text-dark-teal-text uppercase tracking-wider">Thursday, 17 December 2026</span>
+          <span id="dateline-desk-label" class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle uppercase tracking-wider">AI-Powered Verification Desk</span>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- VIEW 1: HOME (DIGITAL NEWSPAPER EDITION)                -->
+        <!-- ======================================================= -->
+        <div id="view-home" class="view-panel flex flex-col gap-gutter-xl">
+
+          <!-- Cinematic Hero with Newsroom Photograph -->
+          <section aria-labelledby="hero-heading" class="relative overflow-hidden rounded-md border border-light-outline dark:border-dark-outline bg-dark-surface folder-stack">
+            <img src="assets/images/hero-newsroom.jpg" alt="Historic parliamentary press gallery and international newsroom" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-dark-surface/75 via-dark-surface/85 to-dark-surface" aria-hidden="true"></div>
+
+            <div class="relative z-10 px-4 py-8 sm:px-gutter-lg sm:py-gutter-xl md:px-section md:py-section flex flex-col items-center text-center gap-gutter-lg sm:gap-gutter-xl">
+              <div class="flex flex-col items-center gap-gutter-md max-w-3xl">
+                <span class="font-label text-label-sm uppercase tracking-wider px-3 py-1 rounded border border-dark-teal-accent bg-dark-teal-tint text-dark-on-teal-tint">Front Page · Verification Desk</span>
+                <h1 id="hero-heading" class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">Don't Believe Everything. Verify Everything.</h1>
+                <p class="font-body text-body-md sm:text-body-lg text-dark-on-surface-muted max-w-2xl text-pretty">Defake checks breaking headlines, articles, and viral posts against primary reporting and public records, then walks you through the evidence behind every claim.</p>
+              </div>
+
+              <!-- Claim Input Card -->
+              <div class="w-full max-w-4xl bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg flex flex-col gap-gutter-md text-left">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <label for="home-claim-input" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Submit Headline, Excerpt, or URL</label>
+                  <span class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">English · Hindi · Hinglish</span>
+                </div>
+                <textarea id="home-claim-input" rows="3" placeholder="Paste a news headline, article excerpt, or URL to verify..." class="w-full resize-none rounded bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-subtle placeholder:dark:text-dark-on-surface-subtle focus:border-light-outline-focus focus:dark:border-dark-outline-focus focus:ring-1 focus:ring-light-outline-focus focus:dark:ring-dark-outline-focus focus:outline-none transition-colors duration-state-change ease-state-change"></textarea>
+
+                <!-- Input Actions Row -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-xs">
+                  <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-gutter-sm">
+                    <button type="button" data-route="screenshot-verify" class="inline-flex items-center justify-center gap-gutter-sm px-3 sm:px-gutter-md py-2.5 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:border-light-teal-accent hover:dark:border-dark-teal-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-focus focus-visible:dark:ring-dark-outline-focus transition-colors">
+                      <span class="material-symbols-outlined text-[20px] text-light-teal-text dark:text-dark-teal-text" style="font-variation-settings: 'wght' 300;" aria-hidden="true">add_photo_alternate</span>
+                      <span class="font-label text-label-md sm:text-label-lg">Upload Screenshot</span>
+                    </button>
+
+                    <button type="button" data-route="voice-assistant" class="inline-flex items-center justify-center gap-gutter-sm px-3 sm:px-gutter-md py-2.5 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:border-light-teal-accent hover:dark:border-dark-teal-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-focus focus-visible:dark:ring-dark-outline-focus transition-colors">
+                      <span class="material-symbols-outlined text-[20px] text-light-teal-text dark:text-dark-teal-text" style="font-variation-settings: 'wght' 300;" aria-hidden="true">mic</span>
+                      <span class="font-label text-label-md sm:text-label-lg">Voice Input</span>
+                    </button>
+                  </div>
+
+                  <button id="home-analyze-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-teal-accent dark:bg-dark-teal-accent text-light-on-teal-accent dark:text-dark-on-teal-accent hover:bg-light-teal-hover hover:dark:bg-dark-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-focus focus-visible:dark:ring-dark-outline-focus transition-colors">
+                    <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'wght' 400;" aria-hidden="true">search_check</span>
+                    <span class="font-label text-label-lg">Analyze News</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="news-search-heading" class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-teal-text dark:text-dark-teal-text">Live reporting search</span>
+              <h2 id="news-search-heading" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Search News Sources</h2>
+              <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Search available reporting from GDELT and reputable publisher feeds.</p>
+            </div>
+            <form id="news-search-form" class="flex flex-col sm:flex-row gap-gutter-sm">
+              <label for="news-search-input" class="sr-only">Search news keywords</label>
+              <input id="news-search-input" type="search" maxlength="200" required placeholder="Search keywords, e.g. climate change" class="flex-1 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline px-gutter-md py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-subtle focus:border-light-outline-focus focus:dark:border-dark-outline-focus focus:ring-1 focus:ring-light-outline-focus focus:outline-none">
+              <button id="news-search-btn" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-teal-accent dark:bg-dark-teal-accent text-light-on-teal-accent dark:text-dark-on-teal-accent hover:bg-light-teal-hover hover:dark:bg-dark-teal-hover transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+                <span class="font-label text-label-lg">Search News</span>
+              </button>
+            </form>
+            <p id="news-search-status" hidden class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" role="status" aria-live="polite"></p>
+            <ul id="news-search-results" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-sm" aria-live="polite"></ul>
+          </section>
+
+          <!-- Editorial Section I: Lead Visual Investigation & Before You Share -->
+          <section aria-label="Primary verification tools" class="flex flex-col gap-gutter-md">
+            <div class="border-b border-light-outline dark:border-dark-outline pb-2 flex items-baseline justify-between gap-gutter-md">
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Verification Desk</h2>
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Core Capabilities</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+              <!-- Feature 1: Screenshot-to-Truth -->
+              <a href="#screenshot-verify" data-route="screenshot-verify" class="lg:col-span-7 group h-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md overflow-hidden flex flex-col hover:bg-light-surface-elevated hover:dark:bg-dark-surface-elevated hover:border-light-teal-accent hover:dark:border-dark-teal-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-focus transition-colors duration-state-change ease-state-change">
+                <div class="relative h-48 sm:h-56 overflow-hidden border-b border-light-outline-subtle dark:border-dark-outline-subtle">
+                  <img src="assets/images/feature-screenshot-ocr.jpg" alt="Journalist desk with tablet displaying a news post and printed briefing papers" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                  <div class="absolute inset-0 bg-gradient-to-t from-dark-surface/80 via-transparent to-transparent" aria-hidden="true"></div>
+                  <span class="font-label text-label-sm uppercase tracking-wider px-2.5 py-1 rounded bg-dark-surface/90 border border-dark-outline text-dark-on-surface absolute bottom-3 left-4">Visual Claim Extraction</span>
+                </div>
+                <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="material-symbols-outlined text-[20px] text-light-teal-text dark:text-dark-teal-text" style="font-variation-settings: 'wght' 300;" aria-hidden="true">document_scanner</span>
+                      <h3 class="font-headline text-headline-sm text-light-on-surface-card dark:text-dark-on-surface-card">Screenshot-to-Truth</h3>
+                    </div>
+                    <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">Upload a screenshot of any social post, headline, or chat forward to extract the core claims and check them against primary sources.</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-subtle dark:border-dark-outline-subtle">
+                    <span class="font-label text-label-sm text-light-teal-text dark:text-dark-teal-text uppercase tracking-wider">Open Screenshot Verify</span>
+                    <span class="material-symbols-outlined text-[18px] text-light-teal-text dark:text-dark-teal-text" aria-hidden="true">arrow_forward</span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Feature 2: Before You Share -->
+              <a href="#analyzer" data-route="analyzer" class="lg:col-span-5 h-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:bg-light-surface-elevated hover:dark:bg-dark-surface-elevated hover:border-light-teal-accent hover:dark:border-dark-teal-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-focus transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="w-10 h-10 rounded bg-light-teal-tint dark:bg-dark-teal-tint flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[20px] text-light-on-teal-tint dark:text-dark-on-teal-tint" style="font-variation-settings: 'wght' 300;" aria-hidden="true">share</span>
+                    </div>
+                    <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Rapid Credibility Check</span>
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-headline-sm text-light-on-surface-card dark:text-dark-on-surface-card">Before You Share</h3>
+                    <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">Spot missing context, altered quotes, and recycled imagery in seconds before passing a breaking story along to your network.</p>
+                  </div>
+
+                  <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle rounded p-gutter-md flex flex-col gap-gutter-sm">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Pre-Share Risk Signal</span>
+                      <div class="flex items-center gap-1.5" aria-hidden="true">
+                        <span class="w-2.5 h-2.5 rounded-full bg-light-verified dark:bg-dark-verified"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-light-uncertain dark:bg-dark-uncertain"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-light-false-claim dark:bg-dark-false-claim"></span>
+                      </div>
+                    </div>
+                    <p class="font-title text-title-md text-light-teal-text dark:text-dark-teal-text">Stop. Think. Verify. Share.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-subtle dark:border-dark-outline-subtle">
+                  <span class="font-label text-label-sm text-light-teal-text dark:text-dark-teal-text uppercase tracking-wider">Launch News Analyzer</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-teal-text dark:text-dark-teal-text" aria-hidden="true">arrow_forward</span>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <!-- Editorial Section II: Voice & Investigation Desk -->
+          <section aria-label="Voice and archival investigation tools" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Feature 3: Talk to TruthLens -->
+            <a href="#voice-assistant" data-route="voice-assistant" class="group h-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md overflow-hidden flex flex-col hover:bg-light-surface-elevated hover:dark:bg-dark-surface-elevated hover:border-light-teal-accent hover:dark:border-dark-teal-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-focus transition-colors">
+              <div class="relative h-44 overflow-hidden border-b border-light-outline-subtle dark:border-dark-outline-subtle">
+                <img src="assets/images/feature-voice-studio.jpg" alt="Broadcast journalism condenser microphone in a dimly lit newsroom studio" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark-surface/80 via-transparent to-transparent" aria-hidden="true"></div>
+                <span class="font-label text-label-sm uppercase tracking-wider px-2.5 py-1 rounded bg-dark-surface/90 border border-dark-outline text-dark-on-surface absolute bottom-3 left-4">Conversational Verification</span>
+              </div>
+              <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[20px] text-light-teal-text dark:text-dark-teal-text" style="font-variation-settings: 'wght' 300;" aria-hidden="true">graphic_eq</span>
+                    <h3 class="font-title text-title-md text-light-on-surface-card dark:text-dark-on-surface-card">Talk to TruthLens</h3>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">Read a claim aloud or ask follow-up questions by voice to hear clear, cited summaries of what is confirmed and what remains disputed.</p>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-subtle dark:border-dark-outline-subtle">
+                  <span class="font-label text-label-sm text-light-teal-text dark:text-dark-teal-text uppercase tracking-wider">Open Voice Assistant</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-teal-text dark:text-dark-teal-text" aria-hidden="true">arrow_forward</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Feature 4: Show Investigation -->
+            <a href="#history" data-route="history" class="group h-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md overflow-hidden flex flex-col hover:bg-light-surface-elevated hover:dark:bg-dark-surface-elevated hover:border-light-teal-accent hover:dark:border-dark-teal-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-focus transition-colors">
+              <div class="relative h-44 overflow-hidden border-b border-light-outline-subtle dark:border-dark-outline-subtle">
+                <img src="assets/images/feature-archive-desk.jpg" alt="Archival press dossiers and bound broadsheet newspapers on a dark wood desk" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark-surface/80 via-transparent to-transparent" aria-hidden="true"></div>
+                <span class="font-label text-label-sm uppercase tracking-wider px-2.5 py-1 rounded bg-dark-surface/90 border border-dark-outline text-dark-on-surface absolute bottom-3 left-4">Transparent Evidence Trail</span>
+              </div>
+              <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[20px] text-light-teal-text dark:text-dark-teal-text" style="font-variation-settings: 'wght' 300;" aria-hidden="true">account_tree</span>
+                    <h3 class="font-title text-title-md text-light-on-surface-card dark:text-dark-on-surface-card">Show Investigation</h3>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">Inspect the exact sources, dates, and reasoning steps behind every verdict so you can evaluate the evidence yourself.</p>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-subtle dark:border-dark-outline-subtle">
+                  <span class="font-label text-label-sm text-light-teal-text dark:text-dark-teal-text uppercase tracking-wider">Browse Case Archive</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-teal-text dark:text-dark-teal-text" aria-hidden="true">arrow_forward</span>
+                </div>
+              </div>
+            </a>
+          </section>
+
+          <!-- Editorial Section III: The Verification Wire -->
+          <section aria-labelledby="wire-heading" class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg flex flex-col gap-gutter-md folder-stack">
+            <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm border-b border-light-outline-subtle dark:border-dark-outline-subtle pb-gutter-sm">
+              <h2 id="wire-heading" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Recent Dispatches (Sample)</h2>
+              <a href="#history" data-route="history" class="font-label text-label-sm text-light-teal-text dark:text-dark-teal-text uppercase tracking-wider hover:underline">View Full Archive</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md sm:gap-gutter-lg">
+              <a href="#analyzer" data-route="analyzer" data-load-sample="misleading" class="flex flex-col justify-between gap-gutter-xs p-gutter-md rounded bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle hover:border-light-teal-accent dark:hover:border-dark-teal-accent transition-colors">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle tabular-nums">DF-2026-0408</span>
+                    <span class="font-label text-label-sm px-2 py-0.5 rounded bg-light-false-claim-tint dark:bg-dark-false-claim-tint text-light-on-false-claim-tint dark:text-dark-on-false-claim-tint border border-light-false-claim dark:border-dark-false-claim uppercase tracking-wider">Misleading</span>
+                  </div>
+                  <p class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface text-pretty">Sample Claim: Highway toll plazas doubling cashless penalty overnight</p>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle pt-1">Hinglish · 17 Dec 2026</span>
+              </a>
+
+              <a href="#analyzer" data-route="analyzer" data-load-sample="true" class="flex flex-col justify-between gap-gutter-xs p-gutter-md rounded bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle hover:border-light-teal-accent dark:hover:border-dark-teal-accent transition-colors">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle tabular-nums">DF-2026-0407</span>
+                    <span class="font-label text-label-sm px-2 py-0.5 rounded bg-light-verified-tint dark:bg-dark-verified-tint text-light-on-verified-tint dark:text-dark-on-verified-tint border border-light-verified dark:border-dark-verified uppercase tracking-wider">Reliable</span>
+                  </div>
+                  <p class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface text-pretty">Sample Claim: Routine quarterly municipal water testing scheduled this week</p>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle pt-1">हिन्दी · 16 Dec 2026</span>
+              </a>
+
+              <a href="#analyzer" data-route="analyzer" data-load-sample="holiday" class="flex flex-col justify-between gap-gutter-xs p-gutter-md rounded bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle hover:border-light-teal-accent dark:hover:border-dark-teal-accent transition-colors">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle tabular-nums">DF-2026-0405</span>
+                    <span class="font-label text-label-sm px-2 py-0.5 rounded bg-light-uncertain-tint dark:bg-dark-uncertain-tint text-light-on-uncertain-tint dark:text-dark-on-uncertain-tint border border-light-uncertain dark:border-dark-uncertain uppercase tracking-wider">Insufficient</span>
+                  </div>
+                  <p class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface text-pretty">Sample Claim: Unverified rumor regarding local school holiday extension</p>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle pt-1">Hindi Voice · 12 Dec 2026</span>
+              </a>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- VIEW 2: ANALYZER & VIRAL NEWS RISK TRACKER              -->
+        <!-- ======================================================= -->
+        <div id="view-analyzer" hidden class="view-panel flex flex-col gap-gutter-xl">
+
+          <!-- Page Header -->
+          <section aria-labelledby="analyzer-heading" class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-teal-text dark:text-dark-teal-text">Newsroom Verification Desk</span>
+              <h1 id="analyzer-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">AI News Analyzer &amp; Viral Risk Tracker</h1>
+              <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">Enter a headline, claim, article excerpt, or URL in English, Hindi, or Hinglish to cross-check retrieved evidence. Sample archive entries separately illustrate viral-spread tracking.</p>
+            </div>
+            <span class="font-label text-label-sm bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted px-3 py-1.5 rounded-full shrink-0">Live backend · Sample inputs available</span>
+          </section>
+
+          <!-- AI News Analyzer Newsroom Dashboard -->
+          <section aria-label="AI News Analyzer" class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg folder-stack flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-subtle dark:border-dark-outline-subtle pb-gutter-md">
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Live Claim Verification Desk</h2>
+                <p class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Supports English, हिन्दी, and Hinglish · Unindexed claims default honestly to UNVERIFIED</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Select input language">
+                <button type="button" data-lang="auto" class="lang-btn px-2.5 py-1 rounded border border-light-teal-accent dark:border-dark-teal-accent bg-light-teal-tint dark:bg-dark-teal-tint text-light-on-teal-tint dark:text-dark-on-teal-tint font-label text-label-sm uppercase">Auto</button>
+                <button type="button" data-lang="English" class="lang-btn px-2.5 py-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm">English</button>
+                <button type="button" data-lang="Hindi" class="lang-btn px-2.5 py-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm">हिन्दी</button>
+                <button type="button" data-lang="Hinglish" class="lang-btn px-2.5 py-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-sm">Hinglish</button>
+              </div>
+            </div>
+
+            <!-- Input Box & Action -->
+            <div class="flex flex-col gap-gutter-sm">
+              <label for="live-claim-input" class="sr-only">Enter a news headline, claim, article text, or URL</label>
+              <textarea id="live-claim-input" rows="3" placeholder="Paste a news headline, claim, article excerpt, or URL in English, Hindi, or Hinglish..." class="w-full resize-none rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-subtle placeholder:dark:text-dark-on-surface-subtle focus:border-light-outline-focus focus:dark:border-dark-outline-focus focus:ring-1 focus:ring-light-outline-focus focus:dark:ring-dark-outline-focus focus:outline-none transition-colors"></textarea>
+
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md pt-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle uppercase mr-1">Sample claims for live check:</span>
+                  <button type="button" data-preset="false" class="preset-btn px-2.5 py-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface-elevated dark:bg-dark-surface-elevated font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-false-claim dark:hover:border-dark-false-claim transition-colors">FALSE (English)</button>
+                  <button type="button" data-preset="misleading" class="preset-btn px-2.5 py-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface-elevated dark:bg-dark-surface-elevated font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-uncertain dark:hover:border-dark-uncertain transition-colors">MISLEADING (Hinglish)</button>
+                  <button type="button" data-preset="true" class="preset-btn px-2.5 py-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface-elevated dark:bg-dark-surface-elevated font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-verified dark:hover:border-dark-verified transition-colors">TRUE (हिन्दी)</button>
+                  <button type="button" data-preset="unverified" class="preset-btn px-2.5 py-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface-elevated dark:bg-dark-surface-elevated font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-teal-accent dark:hover:border-dark-teal-accent transition-colors">UNVERIFIED</button>
+                </div>
+
+                <button id="run-analyzer-btn" type="button" class="w-full lg:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-teal-accent dark:bg-dark-teal-accent text-light-on-teal-accent dark:text-dark-on-teal-accent hover:bg-light-teal-hover hover:dark:bg-dark-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-focus transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'wght' 400;" aria-hidden="true">search_check</span>
+                  <span class="font-label text-label-lg uppercase">Analyze Claim</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="analyzer-loading" hidden class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md" aria-live="polite">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-5 h-5 rounded-full border-2 border-light-teal-accent dark:border-dark-teal-accent border-t-transparent animate-spin shrink-0" aria-hidden="true"></span>
+                <span id="loading-stage-text" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface uppercase tracking-wider">01 · Detecting language &amp; isolating verifiable assertions...</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated overflow-hidden">
+                <div id="loading-progress-bar" class="h-full bg-light-teal-accent dark:bg-dark-teal-accent transition-all duration-300" style="width: 33%;"></div>
+              </div>
+            </div>
+
+            <div id="analyzer-error" hidden role="alert" class="rounded-md border border-light-false-claim dark:border-dark-false-claim bg-light-false-claim-tint dark:bg-dark-false-claim-tint px-gutter-md py-3 font-body text-body-sm text-light-on-false-claim-tint dark:text-dark-on-false-claim-tint"></div>
+
+            <section id="demo-mode-panel" hidden aria-labelledby="demo-mode-heading" class="bg-light-surface dark:bg-dark-surface border border-light-uncertain dark:border-dark-uncertain rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div>
+                <h3 id="demo-mode-heading" class="font-label text-label-md uppercase tracking-wider text-light-on-surface dark:text-dark-on-surface">Demo mode · sample data only</h3>
+                <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Live verification is unavailable. Choose a clearly labelled sample to preview the interface; demo verdicts are not real claim analyses.</p>
+              </div>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <button type="button" data-demo-sample="false" class="demo-sample-btn px-3 py-2 rounded border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Demo: FALSE sample</button>
+                <button type="button" data-demo-sample="misleading" class="demo-sample-btn px-3 py-2 rounded border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Demo: MISLEADING sample</button>
+                <button type="button" data-demo-sample="true" class="demo-sample-btn px-3 py-2 rounded border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Demo: TRUE sample</button>
+                <button type="button" data-demo-sample="unverified" class="demo-sample-btn px-3 py-2 rounded border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Demo: UNVERIFIED sample</button>
+              </div>
+            </section>
+
+            <!-- Verification Results Dashboard -->
+            <div id="analyzer-results" hidden class="flex flex-col gap-gutter-lg border-t border-light-outline-subtle dark:border-dark-outline-subtle pt-gutter-lg" aria-live="polite">
+              <!-- Verdict & Confidence Header -->
+              <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-gutter-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs max-w-2xl">
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span id="result-case-id-badge" class="font-label text-label-sm px-2 py-0.5 rounded bg-light-teal-tint dark:bg-dark-teal-tint text-light-on-teal-tint dark:text-dark-on-teal-tint uppercase tabular-nums">DF-2026-0406</span>
+                    <span id="result-lang-badge" class="font-label text-label-sm px-2 py-0.5 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted uppercase">Language: English</span>
+                    <span id="result-mode-badge" class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle uppercase">Sample Verification Record</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface pt-1">Verification Verdict &amp; Explanation</h3>
+                  <p id="result-explanation" class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty"></p>
+                </div>
+
+                <div class="flex flex-row lg:flex-col items-center lg:items-end justify-between gap-gutter-sm shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-light-outline-subtle dark:border-dark-outline-subtle">
+                  <div id="result-verdict-badge" class="verdict-stamp inline-flex items-center gap-2 px-4 py-1.5 rounded border-2 border-light-false-claim dark:border-dark-false-claim bg-light-false-claim-tint dark:bg-dark-false-claim-tint text-light-on-false-claim-tint dark:text-dark-on-false-claim-tint uppercase tracking-wider">
+                    <span id="result-verdict-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">cancel</span>
+                    <span id="result-verdict-text" class="font-label text-label-lg">FALSE</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle uppercase">AI Confidence:</span>
+                    <span id="result-confidence" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">91%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Highlighted Suspicious Statements -->
+              <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Claim Text &amp; Highlighted Suspicious Statements</span>
+                <p id="result-highlighted-claim" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface leading-relaxed"></p>
+              </div>
+
+              <!-- Supporting & Contradicting Evidence -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between border-b border-light-outline-subtle dark:border-dark-outline-subtle pb-2">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-light-on-verified-tint dark:text-dark-on-verified-tint">Supporting Evidence</span>
+                    <span id="supporting-count" class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle tabular-nums">0 items</span>
+                  </div>
+                  <ul id="supporting-list" class="flex flex-col gap-gutter-sm font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted"></ul>
+                </div>
+
+                <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between border-b border-light-outline-subtle dark:border-dark-outline-subtle pb-2">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-light-on-false-claim-tint dark:text-dark-on-false-claim-tint">Contradicting Evidence</span>
+                    <span id="contradicting-count" class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle tabular-nums">0 items</span>
+                  </div>
+                  <ul id="contradicting-list" class="flex flex-col gap-gutter-sm font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted"></ul>
+                </div>
+              </div>
+
+              <!-- Sources & Quick Actions -->
+              <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle rounded-md p-gutter-md flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Sources &amp; Publication Dates</span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button id="copy-report-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-teal-accent dark:hover:border-dark-teal-accent transition-colors">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                      <span>Copy Report</span>
+                    </button>
+                    <button id="speak-report-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-teal-accent dark:hover:border-dark-teal-accent transition-colors">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">volume_up</span>
+                      <span>Read Aloud</span>
+                    </button>
+                    <button type="button" class="js-open-investigation inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-teal-accent dark:bg-dark-teal-accent font-label text-label-sm text-light-on-teal-accent dark:text-dark-on-teal-accent hover:bg-light-teal-hover dark:hover:bg-dark-teal-hover transition-colors">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">account_tree</span>
+                      <span>Show Investigation</span>
+                    </button>
+                  </div>
+                </div>
+                <div id="sources-list" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Explicit Repetition Disclaimer Banner -->
+          <section aria-label="Repetition disclaimer" class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-gutter-md flex items-start sm:items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[22px] text-light-teal-text dark:text-dark-teal-text shrink-0 mt-0.5 sm:mt-0" style="font-variation-settings: 'wght' 300;" aria-hidden="true">info</span>
+            <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty">
+              <strong>Important:</strong> Repetition across sources does not prove truth or falsehood. High repetition only indicates rapid amplification and warrants primary-source verification.
+            </p>
+          </section>
+
+          <!-- Repeated Claim & Risk Level Summary -->
+          <section id="tracked-claim-summary" hidden aria-label="Tracked claim summary" class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs max-w-2xl">
+              <span class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle uppercase tracking-wider">Repeated Claim Cluster (Sample)</span>
+              <p id="viral-cluster-quote" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface text-pretty"></p>
+              <span id="viral-cluster-summary" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums"></span>
+            </div>
+
+            <div class="flex flex-col items-start lg:items-end gap-gutter-xs shrink-0">
+              <span class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle uppercase tracking-wider">Amplification Risk Level</span>
+              <span id="viral-risk-badge" class="inline-flex items-center gap-1.5 bg-light-false-claim-tint dark:bg-dark-false-claim-tint text-light-on-false-claim-tint dark:text-dark-on-false-claim-tint px-3.5 py-1.5 rounded-full">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'wght' 400;" aria-hidden="true">trending_up</span>
+                <span id="viral-risk-text" class="font-label text-label-md">High Risk · Rapid Spread</span>
+              </span>
+            </div>
+          </section>
+
+          <!-- Two-Column: Indexed Source List + Spread Timeline -->
+          <section id="indexed-sources-timeline" hidden aria-label="Indexed sources and timeline" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <div class="lg:col-span-6 bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-md border-b border-light-outline-subtle dark:border-dark-outline-subtle pb-gutter-md">
+                <div>
+                  <h2 class="font-title text-title-md text-light-on-surface-card dark:text-dark-on-surface-card">Available Indexed Sources (Sample)</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Entries matching the active claim cluster</p>
+                </div>
+                <span id="viral-sources-count" class="font-label text-label-sm text-light-teal-text dark:text-dark-teal-text tabular-nums shrink-0">4 Indexed</span>
+              </header>
+              <div id="viral-sources-list" class="flex flex-col gap-gutter-sm"></div>
+            </div>
+
+            <div class="lg:col-span-6 bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-md border-b border-light-outline-subtle dark:border-dark-outline-subtle pb-gutter-md">
+                <div>
+                  <h2 class="font-title text-title-md text-light-on-surface-card dark:text-dark-on-surface-card">Spread Timeline (Sample)</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Chronological sequence across indexed sample sources</p>
+                </div>
+                <span id="viral-window-label" class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle tabular-nums shrink-0">18h Window</span>
+              </header>
+              <ol id="viral-timeline-list" class="flex flex-col gap-gutter-md"></ol>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- VIEW 3: SCREENSHOT VERIFY                               -->
+        <!-- ======================================================= -->
+        <div id="view-screenshot-verify" hidden class="view-panel flex flex-col gap-gutter-xl">
+
+          <!-- Editorial Photography Page Header -->
+          <section aria-labelledby="screenshot-heading" class="relative overflow-hidden rounded-md border border-light-outline dark:border-dark-outline bg-dark-surface folder-stack">
+            <img src="assets/images/feature-screenshot-ocr.jpg" alt="Journalist desk with tablet displaying a news post and printed briefing papers" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-dark-surface via-dark-surface/90 to-dark-surface/65" aria-hidden="true"></div>
+            <div class="relative z-10 p-5 sm:p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-sm max-w-2xl">
+              <span class="font-label text-label-sm uppercase tracking-wider px-2.5 py-1 rounded border border-dark-teal-accent bg-dark-teal-tint text-dark-on-teal-tint w-fit">Visual Desk · Optical Claim Extraction</span>
+              <h1 id="screenshot-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">Screenshot Verify</h1>
+              <p class="font-body text-body-md text-dark-on-surface-muted text-pretty">Upload or paste a screenshot of a social post, news headline, or forwarded message to extract its text and check every claim against primary sources.</p>
+            </div>
+          </section>
+
+          <!-- Sample Switcher Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md px-4 py-3">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Load Sample Screenshot:</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-ocr-preset="transit" class="ocr-preset-btn px-2.5 py-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface font-label text-label-sm transition-colors">Transit Ordinance</button>
+              <button type="button" data-ocr-preset="atm" class="ocr-preset-btn px-2.5 py-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface font-label text-label-sm transition-colors">ATM Shutdown Forward</button>
+              <button type="button" data-ocr-preset="water" class="ocr-preset-btn px-2.5 py-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface font-label text-label-sm transition-colors">Municipal Water Notice</button>
+            </div>
+          </div>
+
+          <!-- Two-Column Workspace: Drop Zone + Extracted Text -->
+          <section aria-label="Screenshot upload and text extraction" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+            <!-- Left Column: Image Drop Zone -->
+            <div class="lg:col-span-6 bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg folder-stack flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md flex-1">
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <div>
+                    <h2 class="font-title text-title-md text-light-on-surface-card dark:text-dark-on-surface-card">Image Drop Zone</h2>
+                    <p class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">PNG, JPG, or WebP up to 10 MB</p>
+                  </div>
+                  <span class="font-label text-label-sm text-light-on-teal-tint dark:text-dark-on-teal-tint bg-light-teal-tint dark:bg-dark-teal-tint px-3 py-1 rounded-full shrink-0">Paste Supported</span>
+                </header>
+
+                <input type="file" id="ocr-file-input" accept="image/png,image/jpeg,image/webp" hidden>
+
+                <!-- Interactive Drop Target -->
+                <div id="ocr-dropzone" role="region" aria-label="Drop screenshot file here" class="relative overflow-hidden flex-1 min-h-[260px] sm:min-h-[300px] border-2 border-dashed border-light-outline dark:border-dark-outline hover:border-light-teal-accent hover:dark:border-dark-teal-accent rounded-md bg-light-surface dark:bg-dark-surface p-4 sm:p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-md transition-colors duration-state-change ease-state-change">
+
+                  <!-- Animated OCR Scan Line -->
+                  <div id="ocr-scan-line" hidden class="ocr-scanning-line absolute left-0 right-0 h-0.5 bg-light-teal-accent dark:bg-dark-teal-accent shadow-[0_0_12px_rgba(220,38,38,0.8)] z-20 pointer-events-none"></div>
+
+                  <!-- Empty Prompt -->
+                  <div id="ocr-dropzone-empty" hidden class="flex flex-col items-center gap-gutter-md">
+                    <div class="w-12 h-12 rounded-md bg-light-teal-tint dark:bg-dark-teal-tint border border-light-outline dark:border-dark-outline flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[24px] text-light-on-teal-tint dark:text-dark-on-teal-tint" style="font-variation-settings: 'wght' 300;" aria-hidden="true">add_photo_alternate</span>
+                    </div>
+                    <div class="flex flex-col gap-gutter-xs max-w-xs">
+                      <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Drag and drop a screenshot</p>
+                      <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">Or press Ctrl+V to paste directly from your clipboard.</p>
+                    </div>
+                  </div>
+
+                  <!-- Active Image / Sample Preview -->
+                  <div id="ocr-uploaded-preview-wrap" class="w-full flex flex-col items-center gap-gutter-md">
+                    <img id="ocr-uploaded-img" hidden alt="Uploaded screenshot preview" class="max-h-56 w-auto rounded border border-light-outline dark:border-dark-outline object-contain shadow-sm">
+
+                    <div id="ocr-sample-preview" class="w-full max-w-md text-left rounded border border-light-outline dark:border-dark-outline bg-light-surface-card dark:bg-dark-surface-card p-4 flex flex-col gap-2 shadow-sm">
+                      <div class="flex items-center justify-between gap-2 border-b border-light-outline-subtle dark:border-dark-outline-subtle pb-2">
+                        <span id="ocr-sample-headline" class="font-label text-label-sm uppercase tracking-wider text-light-teal-text dark:text-dark-teal-text">BREAKING: TRANSIT ALERT</span>
+                        <span class="font-label text-[10px] px-1.5 py-0.5 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated text-light-on-surface-subtle dark:text-dark-on-surface-subtle">SAMPLE CAPTURE</span>
+                      </div>
+                      <p id="ocr-sample-body" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface leading-relaxed"></p>
+                      <span id="ocr-sample-subline" class="font-label text-[11px] text-light-on-surface-subtle dark:text-dark-on-surface-subtle"></span>
+                    </div>
+                  </div>
+
+                  <button id="ocr-choose-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:border-light-teal-accent hover:dark:border-dark-teal-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-focus transition-colors">
+                    <span class="material-symbols-outlined text-[20px] text-light-teal-text dark:text-dark-teal-text" style="font-variation-settings: 'wght' 300;" aria-hidden="true">upload_file</span>
+                    <span class="font-label text-label-lg">Choose Screenshot</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Active File Metadata Row -->
+              <div class="bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <div class="w-10 h-10 rounded bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px] text-light-teal-text dark:text-dark-teal-text" style="font-variation-settings: 'wght' 300;" aria-hidden="true">image</span>
+                  </div>
+                  <div class="min-w-0">
+                    <p id="ocr-file-name" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">transit_ordinance_post.png</p>
+                    <p id="ocr-file-meta" class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle tabular-nums truncate">1.4 MB · 1240 × 860 px · OCR Ready</p>
+                  </div>
+                </div>
+
+                <button id="ocr-clear-btn" type="button" aria-label="Remove uploaded screenshot" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface hover:dark:text-dark-on-surface hover:bg-light-surface hover:dark:bg-dark-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-focus transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'wght' 300;" aria-hidden="true">close</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column: Extracted Text View -->
+            <div class="lg:col-span-6 bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg folder-stack flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <div>
+                    <h2 class="font-title text-title-md text-light-on-surface-card dark:text-dark-on-surface-card">Extracted Text</h2>
+                    <p class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Review or edit the recognized text before verification</p>
+                  </div>
+                  <span id="ocr-match-badge" class="font-label text-label-sm text-light-teal-text dark:text-dark-teal-text tabular-nums shrink-0">98.4% OCR Match</span>
+                </header>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <label for="extracted-text" class="sr-only">Extracted screenshot text</label>
+                  <textarea id="extracted-text" rows="5" placeholder="Paste or edit extracted screenshot text..." class="w-full resize-none rounded bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-subtle focus:border-light-outline-focus focus:dark:border-dark-outline-focus focus:ring-1 focus:ring-light-outline-focus focus:outline-none transition-colors"></textarea>
+                </div>
+
+                <!-- Detected Claims List -->
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Detected Claims</span>
+                    <span id="ocr-claims-count" class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle tabular-nums">2 claims identified</span>
+                  </div>
+                  <div id="ocr-claims-list" class="flex flex-col gap-gutter-sm"></div>
+                </div>
+              </div>
+
+              <!-- Action Row -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-xs border-t border-light-outline-subtle dark:border-dark-outline-subtle">
+                <button id="ocr-rerun-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:border-light-teal-accent hover:dark:border-dark-teal-accent transition-colors">
+                  <span class="material-symbols-outlined text-[20px] text-light-teal-text dark:text-dark-teal-text" style="font-variation-settings: 'wght' 300;" aria-hidden="true">refresh</span>
+                  <span class="font-label text-label-lg">Re-run OCR</span>
+                </button>
+
+                <button id="ocr-verify-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-teal-accent dark:bg-dark-teal-accent text-light-on-teal-accent dark:text-dark-on-teal-accent hover:bg-light-teal-hover hover:dark:bg-dark-teal-hover transition-colors">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'wght' 400;" aria-hidden="true">search_check</span>
+                  <span class="font-label text-label-lg">Verify Extracted Claims</span>
+                </button>
+              </div>
+            </div>
+
+          </section>
+
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- VIEW 4: VOICE ASSISTANT (TRUTHLENS)                     -->
+        <!-- ======================================================= -->
+        <div id="view-voice-assistant" hidden class="view-panel flex flex-col gap-gutter-xl">
+
+          <!-- Studio Photography Page Header -->
+          <section aria-labelledby="voice-heading" class="relative overflow-hidden rounded-md border border-light-outline dark:border-dark-outline bg-dark-surface folder-stack">
+            <img src="assets/images/feature-voice-studio.jpg" alt="Broadcast journalism condenser microphone in a dimly lit newsroom studio" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-dark-surface via-dark-surface/90 to-dark-surface/65" aria-hidden="true"></div>
+            <div class="relative z-10 p-5 sm:p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-sm max-w-2xl">
+              <span class="font-label text-label-sm uppercase tracking-wider px-2.5 py-1 rounded border border-dark-teal-accent bg-dark-teal-tint text-dark-on-teal-tint w-fit">Audio Desk · Conversational Verification</span>
+              <h1 id="voice-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">Voice Assistant</h1>
+              <p class="font-body text-body-md text-dark-on-surface-muted text-pretty">Speak a claim aloud or ask TruthLens a follow-up question for live audio transcription and cited verification.</p>
+            </div>
+          </section>
+
+          <!-- Quick Voice Prompts -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md px-4 py-3">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Sample Voice Prompts:</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="voice-prompt-btn px-2.5 py-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface font-label text-label-sm hover:border-light-teal-accent dark:hover:border-dark-teal-accent transition-colors">Central Bank Wire Freeze?</button>
+              <button type="button" class="voice-prompt-btn px-2.5 py-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface font-label text-label-sm hover:border-light-teal-accent dark:hover:border-dark-teal-accent transition-colors">Highway Toll Double (Hinglish)?</button>
+              <button type="button" class="voice-prompt-btn px-2.5 py-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface font-label text-label-sm hover:border-light-teal-accent dark:hover:border-dark-teal-accent transition-colors">Municipal Water Testing?</button>
+            </div>
+          </div>
+
+          <!-- Two-Column Workspace: Live Audio + Transcription & Query -->
+          <section aria-label="Voice assistant workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+            <!-- Left Column: Audio Capture -->
+            <div class="lg:col-span-5 bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg folder-stack flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md flex-1">
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <div>
+                    <h2 class="font-title text-title-md text-light-on-surface-card dark:text-dark-on-surface-card">TruthLens Audio</h2>
+                    <p id="voice-mic-subtitle" class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Tap microphone to begin live voice check</p>
+                  </div>
+                  <span id="voice-status-badge" class="font-label text-label-sm text-light-on-teal-tint dark:text-dark-on-teal-tint bg-light-teal-tint dark:bg-dark-teal-tint px-3 py-1 rounded-full shrink-0">Standby</span>
+                </header>
+
+                <!-- Audio Waveform Stage -->
+                <div id="voice-waveform-stage" class="flex-1 min-h-[260px] sm:min-h-[280px] bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle rounded-md p-gutter-lg sm:p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-lg">
+                  <button id="voice-mic-btn" type="button" aria-label="Toggle voice recording" class="w-16 h-16 rounded-full bg-light-teal-accent dark:bg-dark-teal-accent text-light-on-teal-accent dark:text-dark-on-teal-accent hover:bg-light-teal-hover hover:dark:bg-dark-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-outline-focus transition-colors flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'wght' 400;" aria-hidden="true">mic</span>
+                  </button>
+
+                  <!-- Waveform Bars -->
+                  <div aria-hidden="true" class="flex items-center justify-center gap-1.5 h-12">
+                    <span class="wave-bar w-1.5 h-3 rounded-full bg-light-outline dark:bg-dark-outline"></span>
+                    <span class="wave-bar w-1.5 h-6 rounded-full bg-light-teal-accent dark:bg-dark-teal-accent"></span>
+                    <span class="wave-bar w-1.5 h-10 rounded-full bg-light-teal-accent dark:bg-dark-teal-accent"></span>
+                    <span class="wave-bar w-1.5 h-5 rounded-full bg-light-teal-accent dark:bg-dark-teal-accent"></span>
+                    <span class="wave-bar w-1.5 h-12 rounded-full bg-light-teal-accent dark:bg-dark-teal-accent"></span>
+                    <span class="wave-bar w-1.5 h-8 rounded-full bg-light-teal-accent dark:bg-dark-teal-accent"></span>
+                    <span class="wave-bar w-1.5 h-4 rounded-full bg-light-teal-accent dark:bg-dark-teal-accent"></span>
+                    <span class="wave-bar w-1.5 h-9 rounded-full bg-light-teal-accent dark:bg-dark-teal-accent"></span>
+                    <span class="wave-bar w-1.5 h-6 rounded-full bg-light-teal-accent dark:bg-dark-teal-accent"></span>
+                    <span class="wave-bar w-1.5 h-11 rounded-full bg-light-teal-accent dark:bg-dark-teal-accent"></span>
+                    <span class="wave-bar w-1.5 h-5 rounded-full bg-light-teal-accent dark:bg-dark-teal-accent"></span>
+                    <span class="wave-bar w-1.5 h-3 rounded-full bg-light-outline dark:bg-dark-outline"></span>
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span id="voice-timer" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">00:14</span>
+                    <p class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Tap microphone to start or pause speaking</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Audio Controls -->
+              <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs border-t border-light-outline-subtle dark:border-dark-outline-subtle">
+                <button id="voice-mute-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-3 py-2.5 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:border-light-teal-accent hover:dark:border-dark-teal-accent transition-colors">
+                  <span class="material-symbols-outlined text-[20px] text-light-teal-text dark:text-dark-teal-text" style="font-variation-settings: 'wght' 300;" aria-hidden="true">mic_off</span>
+                  <span id="voice-mute-label" class="font-label text-label-md sm:text-label-lg">Mute Mic</span>
+                </button>
+
+                <button id="voice-clear-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-3 py-2.5 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:border-light-teal-accent hover:dark:border-dark-teal-accent transition-colors">
+                  <span class="material-symbols-outlined text-[20px] text-light-teal-text dark:text-dark-teal-text" style="font-variation-settings: 'wght' 300;" aria-hidden="true">delete_outline</span>
+                  <span class="font-label text-label-md sm:text-label-lg">Clear Session</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column: Live Transcription & Query -->
+            <div class="lg:col-span-7 bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg folder-stack flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-lg">
+                <!-- Live Transcription -->
+                <div class="flex flex-col gap-gutter-md">
+                  <header class="flex items-center justify-between gap-gutter-md">
+                    <div>
+                      <h2 class="font-title text-title-md text-light-on-surface-card dark:text-dark-on-surface-card">Live Transcription</h2>
+                      <p class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">English · Real-time speech-to-text (editable)</p>
+                    </div>
+                    <span class="font-label text-label-sm text-light-teal-text dark:text-dark-teal-text shrink-0">Live Feed</span>
+                  </header>
+
+                  <label for="voice-transcript" class="sr-only">Live speech transcription</label>
+                  <textarea id="voice-transcript" rows="3" placeholder="Spoken claim transcript will appear here..." class="w-full resize-none rounded bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-outline-focus focus:dark:border-dark-outline-focus focus:ring-1 focus:ring-light-outline-focus focus:outline-none">I just saw a post claiming the central bank announced an emergency freeze on all retail wire transfers starting Friday. Is that actually true?</textarea>
+                </div>
+
+                <!-- Query Input -->
+                <div class="flex flex-col gap-gutter-sm">
+                  <label for="voice-query-input" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Ask TruthLens a follow-up query</label>
+                  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+                    <input id="voice-query-input" type="text" placeholder="Refine your question or leave blank to verify transcript..." class="flex-1 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline px-gutter-md py-3 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-subtle focus:border-light-outline-focus focus:dark:border-dark-outline-focus focus:ring-1 focus:ring-light-outline-focus focus:outline-none transition-colors">
+                    <button id="voice-send-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-teal-accent dark:bg-dark-teal-accent text-light-on-teal-accent dark:text-dark-on-teal-accent hover:bg-light-teal-hover hover:dark:bg-dark-teal-hover transition-colors shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'wght' 400;" aria-hidden="true">send</span>
+                      <span class="font-label text-label-lg">Verify &amp; Respond</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- TruthLens Spoken Response -->
+                <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle rounded-md p-gutter-md flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between gap-gutter-md">
+                    <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">TruthLens Response</span>
+                    <span id="voice-response-badge" class="font-label text-label-sm bg-light-surface-elevated dark:bg-dark-surface-elevated text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline px-2.5 py-0.5 rounded uppercase tracking-wider shrink-0">No result</span>
+                  </div>
+                  <p id="voice-response-text" class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">
+                    Submit a spoken or typed claim to receive a live backend analysis.
+                  </p>
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs border-t border-light-outline-subtle dark:border-dark-outline-subtle">
+                    <button id="voice-play-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:border-light-teal-accent hover:dark:border-dark-teal-accent transition-colors">
+                      <span class="material-symbols-outlined text-[18px] text-light-teal-text dark:text-dark-teal-text" style="font-variation-settings: 'wght' 300;" aria-hidden="true">volume_up</span>
+                      <span id="voice-play-label" class="font-label text-label-md">Play Audio Summary</span>
+                    </button>
+                    <span id="voice-sources-count" class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle tabular-nums">Sources will appear after analysis</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </section>
+
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- VIEW 5: HISTORY ARCHIVE                                 -->
+        <!-- ======================================================= -->
+        <div id="view-history" hidden class="view-panel flex flex-col gap-gutter-xl">
+
+          <!-- Page Header -->
+          <section aria-labelledby="history-heading" class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <h1 id="history-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">Analysis History</h1>
+              <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">Review past claim checks, verdict distributions, and open any full report or step-by-step investigation.</p>
+            </div>
+            <span class="font-label text-label-sm bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface-muted dark:text-dark-on-surface-muted px-3 py-1.5 rounded-full shrink-0">Sample Data + Live Session</span>
+          </section>
+
+          <!-- Summary Metric Cards -->
+          <section aria-label="Verification statistics" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md sm:gap-gutter-lg">
+            <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm sm:text-label-md text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Total Analyses</span>
+              <span id="stat-total" class="font-headline text-headline-md sm:text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">128</span>
+              <span class="font-body text-body-sm text-light-teal-text dark:text-dark-teal-text">Sample 30-day log</span>
+            </article>
+
+            <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm sm:text-label-md text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Likely Reliable</span>
+              <span id="stat-reliable" class="font-headline text-headline-md sm:text-headline-lg text-light-on-verified-tint dark:text-dark-on-verified-tint tabular-nums">54</span>
+              <span id="stat-reliable-pct" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">42.2% of sample checks</span>
+            </article>
+
+            <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm sm:text-label-md text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Potentially Misleading</span>
+              <span id="stat-misleading" class="font-headline text-headline-md sm:text-headline-lg text-light-on-false-claim-tint dark:text-dark-on-false-claim-tint tabular-nums">47</span>
+              <span id="stat-misleading-pct" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">36.7% of sample checks</span>
+            </article>
+
+            <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm sm:text-label-md text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Unverified / Insufficient</span>
+              <span id="stat-insufficient" class="font-headline text-headline-md sm:text-headline-lg text-light-on-uncertain-tint dark:text-dark-on-uncertain-tint tabular-nums">27</span>
+              <span id="stat-insufficient-pct" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">21.1% of sample checks</span>
+            </article>
+          </section>
+
+          <!-- Charts Row -->
+          <section aria-label="Verification charts" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <article class="lg:col-span-6 bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Verdict Distribution (Sample)</h2>
+                <p class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Share of outcomes across archived checks</p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-full h-4 rounded-full bg-light-surface dark:bg-dark-surface overflow-hidden flex gap-1 p-0.5 border border-light-outline-subtle dark:border-dark-outline-subtle">
+                  <div id="bar-reliable" class="h-full bg-light-verified dark:bg-dark-verified rounded-l-full transition-all duration-300" style="width: 42.2%;"></div>
+                  <div id="bar-misleading" class="h-full bg-light-false-claim dark:bg-dark-false-claim transition-all duration-300" style="width: 36.7%;"></div>
+                  <div id="bar-insufficient" class="h-full bg-light-uncertain dark:bg-dark-uncertain rounded-r-full transition-all duration-300" style="width: 21.1%;"></div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                  <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                    <span class="w-2.5 h-2.5 rounded-full bg-light-verified dark:bg-dark-verified"></span>
+                    <span id="legend-reliable" class="tabular-nums">Reliable (54)</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                    <span class="w-2.5 h-2.5 rounded-full bg-light-false-claim dark:bg-dark-false-claim"></span>
+                    <span id="legend-misleading" class="tabular-nums">Misleading (47)</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                    <span class="w-2.5 h-2.5 rounded-full bg-light-uncertain dark:bg-dark-uncertain"></span>
+                    <span id="legend-insufficient" class="tabular-nums">Unverified (27)</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <article class="lg:col-span-6 bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">7-Day Check Volume (Sample)</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Daily claims analyzed this week</p>
+                </div>
+                <span class="font-label text-label-sm text-light-teal-text dark:text-dark-teal-text tabular-nums">41 this week</span>
+              </div>
+
+              <div class="grid grid-cols-7 gap-gutter-sm items-end h-28 pt-gutter-sm">
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full max-w-[28px] bg-light-teal-accent dark:bg-dark-teal-accent rounded-sm" style="height: 45%;"></div>
+                  <span class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Mon</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full max-w-[28px] bg-light-teal-accent dark:bg-dark-teal-accent rounded-sm" style="height: 70%;"></div>
+                  <span class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Tue</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full max-w-[28px] bg-light-teal-accent dark:bg-dark-teal-accent rounded-sm" style="height: 55%;"></div>
+                  <span class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Wed</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full max-w-[28px] bg-light-teal-accent dark:bg-dark-teal-accent rounded-sm" style="height: 90%;"></div>
+                  <span class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Thu</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full max-w-[28px] bg-light-teal-accent dark:bg-dark-teal-accent rounded-sm" style="height: 65%;"></div>
+                  <span class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Fri</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full max-w-[28px] bg-light-teal-accent dark:bg-dark-teal-accent rounded-sm" style="height: 40%;"></div>
+                  <span class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Sat</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full max-w-[28px] bg-light-teal-accent dark:bg-dark-teal-accent rounded-sm" style="height: 80%;"></div>
+                  <span class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Sun</span>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Case Archive Table & Mobile Cards -->
+          <section aria-labelledby="past-analyses-heading" class="flex flex-col">
+            <div class="flex flex-wrap items-end justify-between gap-gutter-md px-1">
+              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-t-md bg-light-surface-card dark:bg-dark-surface-card border border-b-0 border-light-outline dark:border-dark-outline border-t-2 border-t-light-teal-accent dark:border-t-dark-teal-accent">
+                <span class="material-symbols-outlined text-[16px] text-light-teal-text dark:text-dark-teal-text" style="font-variation-settings: 'wght' 350;" aria-hidden="true">folder_open</span>
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface uppercase tracking-wider">Case Archive · Sample Log</span>
+              </div>
+              <span id="archive-count" class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle pb-2 tabular-nums">Showing 6 of 6 sample cases</span>
+            </div>
+
+            <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-b-md rounded-tr-md p-4 sm:p-gutter-lg folder-stack flex flex-col gap-gutter-lg">
+              <!-- Header & Controls -->
+              <div class="flex flex-col gap-gutter-md border-b border-light-outline-subtle dark:border-dark-outline-subtle pb-gutter-md">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+                  <div>
+                    <h2 id="past-analyses-heading" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Filed Verification Cases (Sample)</h2>
+                    <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Search by case number or claim text, or filter by verdict stamp and input mode.</p>
+                  </div>
+                  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+                    <div class="relative">
+                      <span class="material-symbols-outlined text-[18px] text-light-on-surface-subtle dark:text-dark-on-surface-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="font-variation-settings: 'wght' 300;" aria-hidden="true">search</span>
+                      <input id="archive-search" type="search" placeholder="Search case # or claim..." aria-label="Search case number or claim" class="pl-9 pr-3 py-1.5 w-full sm:w-60 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-subtle focus:outline-none focus:ring-2 focus:ring-light-outline-focus">
+                    </div>
+                    <select id="archive-mode" aria-label="Filter by input mode" class="px-3 py-1.5 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-outline-focus">
+                      <option value="all">All Modes</option>
+                      <option value="text">Text / URL</option>
+                      <option value="ocr">Screenshot OCR</option>
+                      <option value="voice">Voice Query</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Verdict Filter Pills -->
+                <div role="group" aria-label="Filter by verdict" class="flex flex-wrap items-center gap-gutter-sm">
+                  <button id="pill-all-count" type="button" data-verdict-filter="all" class="verdict-pill px-3 py-1 rounded border border-light-teal-accent dark:border-dark-teal-accent bg-light-teal-tint dark:bg-dark-teal-tint text-light-on-teal-tint dark:text-dark-on-teal-tint font-label text-label-sm uppercase tracking-wider transition-colors">All (6)</button>
+                  <button type="button" data-verdict-filter="reliable" class="verdict-pill px-3 py-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:border-light-verified dark:hover:border-dark-verified font-label text-label-sm uppercase tracking-wider transition-colors">Likely Reliable</button>
+                  <button type="button" data-verdict-filter="misleading" class="verdict-pill px-3 py-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:border-light-false-claim dark:hover:border-dark-false-claim font-label text-label-sm uppercase tracking-wider transition-colors">Potentially Misleading</button>
+                  <button type="button" data-verdict-filter="insufficient" class="verdict-pill px-3 py-1 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:border-light-uncertain dark:hover:border-dark-uncertain font-label text-label-sm uppercase tracking-wider transition-colors">Insufficient Evidence</button>
+                </div>
+              </div>
+
+              <!-- Mobile Dossier Card List (< md) -->
+              <div id="archive-mobile-cards" class="md:hidden flex flex-col gap-gutter-md"></div>
+
+              <!-- Desktop Archive Table (>= md) -->
+              <div class="hidden md:block overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-light-outline dark:border-dark-outline text-light-on-surface-subtle dark:text-dark-on-surface-subtle">
+                      <th scope="col" class="py-3 pr-4 font-label text-label-sm uppercase tracking-wider whitespace-nowrap">Case No.</th>
+                      <th scope="col" class="py-3 px-4 font-label text-label-sm uppercase tracking-wider">Claim Summary (Sample)</th>
+                      <th scope="col" class="py-3 px-4 font-label text-label-sm uppercase tracking-wider whitespace-nowrap">Mode</th>
+                      <th scope="col" class="py-3 px-4 font-label text-label-sm uppercase tracking-wider whitespace-nowrap">Filed</th>
+                      <th scope="col" class="py-3 px-4 font-label text-label-sm uppercase tracking-wider whitespace-nowrap">Verdict Stamp</th>
+                      <th scope="col" class="py-3 pl-4 font-label text-label-sm uppercase tracking-wider text-right whitespace-nowrap">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="archive-rows" class="divide-y divide-light-outline-subtle dark:divide-dark-outline-subtle"></tbody>
+                </table>
+              </div>
+
+              <div id="archive-empty-box" hidden class="py-8 text-center font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                No sample cases match the current search or filter criteria.
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- VIEW 6: ABOUT & METHODOLOGY                             -->
+        <!-- ======================================================= -->
+        <div id="view-about" hidden class="view-panel flex flex-col gap-gutter-xl">
+
+          <!-- Newsroom Photography Page Header -->
+          <section aria-labelledby="about-heading" class="relative overflow-hidden rounded-md border border-light-outline dark:border-dark-outline bg-dark-surface folder-stack">
+            <img src="assets/images/hero-newsroom.jpg" alt="Historic parliamentary press gallery and international newsroom" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-dark-surface via-dark-surface/90 to-dark-surface/65" aria-hidden="true"></div>
+            <div class="relative z-10 p-5 sm:p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-sm max-w-3xl">
+              <span class="font-label text-label-sm uppercase tracking-wider px-2.5 py-1 rounded border border-dark-teal-accent bg-dark-teal-tint text-dark-on-teal-tint w-fit">About the Publication · Methodology</span>
+              <h1 id="about-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">About Defake</h1>
+              <p class="font-body text-body-md sm:text-body-lg text-dark-on-surface-muted text-pretty">Defake is an AI-powered verification workspace built to help readers inspect news claims, compare headlines with source text, and understand the evidence before sharing.</p>
+            </div>
+          </section>
+
+          <!-- How It Works -->
+          <section aria-labelledby="how-it-works-heading" class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="how-it-works-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">How It Works</h2>
+              <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Four transparent stages from claim input to cited explanation.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+              <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="w-10 h-10 rounded bg-light-teal-tint dark:bg-dark-teal-tint flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px] text-light-on-teal-tint dark:text-dark-on-teal-tint" style="font-variation-settings: 'wght' 300;" aria-hidden="true">input</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">1. Multimodal Input</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">Accepts headlines, article URLs, screenshots via OCR, and live voice queries in English, Hindi, and Hinglish.</p>
+                </div>
+              </article>
+
+              <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="w-10 h-10 rounded bg-light-teal-tint dark:bg-dark-teal-tint flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px] text-light-on-teal-tint dark:text-dark-on-teal-tint" style="font-variation-settings: 'wght' 300;" aria-hidden="true">translate</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">2. Claim Extraction</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">Splits long posts into testable assertions and flags exaggerated wording or unattributed urgency.</p>
+                </div>
+              </article>
+
+              <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="w-10 h-10 rounded bg-light-teal-tint dark:bg-dark-teal-tint flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px] text-light-on-teal-tint dark:text-dark-on-teal-tint" style="font-variation-settings: 'wght' 300;" aria-hidden="true">library_books</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">3. Evidence Lookup</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">Gathers supporting and contradicting evidence from indexed records and compares headlines with article bodies.</p>
+                </div>
+              </article>
+
+              <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="w-10 h-10 rounded bg-light-teal-tint dark:bg-dark-teal-tint flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px] text-light-on-teal-tint dark:text-dark-on-teal-tint" style="font-variation-settings: 'wght' 300;" aria-hidden="true">account_tree</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">4. Explained Verdict</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">Presents the full investigation trail, missing evidence, and pre-share guidance rather than an opaque score.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Technologies & Limitations -->
+          <section aria-label="Technologies and limitations" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <article class="lg:col-span-6 bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm border-b border-light-outline-subtle dark:border-dark-outline-subtle pb-gutter-md">
+                <span class="material-symbols-outlined text-[22px] text-light-teal-text dark:text-dark-teal-text" style="font-variation-settings: 'wght' 300;" aria-hidden="true">memory</span>
+                <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Technologies</h2>
+              </header>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Multilingual Claim &amp; Framing Analysis</span>
+                  <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Natural language models tuned for English, Hindi, and Hinglish to isolate verifiable claims from opinion or clickbait.</p>
+                </li>
+                <li class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Screenshot-to-Truth OCR Pipeline</span>
+                  <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Optical character recognition that extracts editable text from forwarded images and social screenshots.</p>
+                </li>
+                <li class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Voice Assistant &amp; Spoken Briefings</span>
+                  <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Real-time speech transcription paired with audio synthesis for "Read Report Aloud" summaries.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="lg:col-span-6 bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-4 sm:p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center gap-gutter-sm border-b border-light-outline-subtle dark:border-dark-outline-subtle pb-gutter-md">
+                <span class="material-symbols-outlined text-[22px] text-light-on-uncertain-tint dark:text-dark-on-uncertain-tint" style="font-variation-settings: 'wght' 300;" aria-hidden="true">shield</span>
+                <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Limitations</h2>
+              </header>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Confidence Is Not Proof of Truth</span>
+                  <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">AI confidence percentages reflect pattern alignment in available evidence, not certainty. Always review the cited sources.</p>
+                </li>
+                <li class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Breaking &amp; Unindexed Events</span>
+                  <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Newly developing stories may lack primary documentation, resulting in an "Insufficient Evidence" status until records appear.</p>
+                </li>
+                <li class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Repetition Does Not Equal Verification</span>
+                  <p class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Seeing a claim repeated across multiple channels does not confirm accuracy; coordinated forwards can amplify unverified rumors.</p>
+                </li>
+              </ul>
+            </article>
+          </section>
+
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-subtle dark:border-dark-outline-subtle bg-light-surface dark:bg-dark-surface">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Defake AI Verification Platform · Editorial Case File Edition</span>
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#analyzer" data-route="analyzer" class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle hover:text-light-on-surface hover:dark:text-dark-on-surface transition-colors">Analyzer</a>
+          <a href="#about" data-route="about" class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle hover:text-light-on-surface hover:dark:text-dark-on-surface transition-colors">Methodology</a>
+          <a href="#history" data-route="history" class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle hover:text-light-on-surface hover:dark:text-dark-on-surface transition-colors">Recent Checks</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Case Investigation Drawer / Modal -->
+  <div id="investigation-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-heading" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+    <div id="investigation-backdrop" class="modal-backdrop fixed inset-0 bg-black/65"></div>
+    <div class="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-md p-5 sm:p-gutter-lg folder-stack flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-4 border-b border-light-outline-subtle dark:border-dark-outline-subtle pb-gutter-md">
+        <div class="flex flex-col gap-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modal-case-id" class="font-label text-label-sm px-2 py-0.5 rounded bg-light-teal-tint dark:bg-dark-teal-tint text-light-on-teal-tint dark:text-dark-on-teal-tint uppercase tabular-nums">DF-2026-0406</span>
+            <span id="modal-case-verdict" class="font-label text-label-sm px-2 py-0.5 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface uppercase">FALSE · 91%</span>
+          </div>
+          <h2 id="modal-heading" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Evidence &amp; Investigation Trail</h2>
+        </div>
+        <button id="close-investigation-modal" type="button" aria-label="Close investigation modal" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:border-light-teal-accent dark:hover:border-dark-teal-accent">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-subtle dark:border-dark-outline-subtle rounded p-gutter-md">
+        <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Submitted Claim</span>
+        <p id="modal-case-claim" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface"></p>
+        <p id="modal-case-summary" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted"></p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 class="font-label text-label-md uppercase tracking-wider text-light-on-surface dark:text-dark-on-surface">Step-by-Step Verification Chain</h3>
+        <ol id="modal-investigation-steps" class="flex flex-col gap-gutter-sm"></ol>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 class="font-label text-label-md uppercase tracking-wider text-light-on-surface dark:text-dark-on-surface">Primary Record Excerpts</h3>
+        <div id="modal-investigation-sources" class="flex flex-col gap-gutter-sm"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Banner -->
+  <div id="app-toast" hidden role="status" aria-live="polite" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 sm:max-w-sm bg-light-surface-card dark:bg-dark-surface-card border border-light-teal-accent dark:border-dark-teal-accent rounded-md px-4 py-3 shadow-lg flex items-center gap-2.5">
+    <span class="material-symbols-outlined text-[18px] text-light-teal-text dark:text-dark-teal-text shrink-0" aria-hidden="true">info</span>
+    <span id="app-toast-msg" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"></span>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
